@@ -49,3 +49,28 @@
 - [宿舍建模](skills/rhino-dormitory-modeling/SKILL.md)　管理标准单元、镜像房间、双面走道、端部例外与架空层。
 
 - [校园漫游](skills/rhino-campus-tour/SKILL.md)　把 Rhino 模型转成支持鸟瞰、揭顶与步行的离线 Three.js 展示。
+
+## Git 版本与单项恢复
+
+[技能清单](skills.txt) · [更新日志](CHANGELOG.md)
+
+在 `skills/` 中原位修改。每个技能使用固定路径，新增或迁移时同步更新根目录 skills.txt 和索引。日常改动用独立提交记录，先运行 `python3 verify.py` 并检查差异，重大更新记入日志并创建带注释的版本标签。首个仓库基线为 `archi-v1.0.0`，各技能保留自己的版本号。后续发布不新增带日期的源码目录或压缩包。
+
+先提取历史版本到独立文件，核对依赖、配置和差异后再恢复需要的文件。示例从仓库根目录运行，输出路径请选未使用的文件名。
+
+~~~sh
+git fetch origin --tags
+git log -- "skills/rhino-walls"
+git archive --format=zip -o ../rhino-walls-baseline.zip "archi-v1.0.0:skills/rhino-walls"
+~~~
+
+仅恢复单个文件时，先确认工作区干净。在新分支执行以下命令，审阅差异、验证后提交，避免回退整个仓库。
+
+~~~sh
+git switch -c restore-rhino-walls
+git restore --source=archi-v1.0.0 -- "skills/rhino-walls/SKILL.md"
+git diff -- "skills/rhino-walls/SKILL.md"
+python3 verify.py
+~~~
+
+共享脚本与同目录子技能可能相互依赖，恢复时同步核查。验证脚本检查入口及 Python 语法，具体功能另按技能测试。
