@@ -1,0 +1,5 @@
+numpy
+scipy
+rhino3dm==9.2.0
+shapely>=2.1
+PyMuPDF

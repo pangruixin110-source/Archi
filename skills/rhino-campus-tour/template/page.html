@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校园示例 · 校园漫游</title>
+<style>
+:root{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#193d35;background:#dce7dd;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;overflow:hidden}
+#scene{position:fixed;inset:0}canvas{display:block;touch-action:none}
+header{position:fixed;top:0;left:0;padding:28px 34px;pointer-events:none}
+.project{font-size:12px;letter-spacing:.18em;margin:0 0 8px}h1{font-family:"Songti SC",SimSun,serif;margin:0;font-size:clamp(28px,5vw,56px);letter-spacing:.04em}
+body[data-mode=walk] header{background:#f5f5e9ee;border-radius:0 0 10px 0}
+#hint{font-size:13px;margin:10px 0;line-height:1.6}
+nav{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:#f8f8ef;padding:6px;box-shadow:0 8px 30px #24473726;border-radius:9px;white-space:nowrap}
+button{appearance:none;border:0;background:transparent;color:inherit;padding:10px 13px;font:inherit;font-size:13px;border-radius:5px;cursor:pointer}
+button:hover{background:#deebe0}button[aria-pressed=true]{background:#204e42;color:#fff}button:focus-visible{outline:2px solid #007d60;outline-offset:2px}
+#pin{position:fixed;transform:translate(-50%,-100%);background:#f8f8ef;border:1px solid #709486;border-radius:20px;box-shadow:0 3px 12px #183e3330}
+#status{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#f8f8ef;padding:16px 20px;border-radius:6px;text-align:center}
+#steps{position:fixed;right:24px;bottom:95px;display:grid;grid-template-columns:repeat(2,44px);gap:5px;touch-action:none}
+#steps button{padding:11px;background:#f8f8ef}
+[hidden]{display:none!important}
+@media(max-width:550px){header{padding:19px 18px}nav{bottom:16px;max-width:calc(100% - 16px);gap:2px}nav button{padding:10px 8px;font-size:12px}#steps{bottom:76px;right:13px}}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<header><p class="project">建筑漫游</p><h1>校园示例</h1><p id="hint"></p></header>
+<button id="pin" hidden>教学区 ↗</button>
+<nav id="views" aria-label="校园视角" hidden>
+<button data-view="campus" aria-pressed="true">校园总览</button>
+<button data-view="teaching" aria-pressed="false">教学区</button>
+<button data-view="section" aria-pressed="false">揭顶</button>
+<button data-view="walk" aria-pressed="false">人视角</button>
+</nav>
+<div id="steps" aria-label="人视角移动" hidden>
+<button data-key="a" aria-label="向左">←</button><button data-key="w" aria-label="向前">↑</button>
+<button data-key="s" aria-label="向后">↓</button><button data-key="d" aria-label="向右">→</button>
+</div>
+<div id="status" role="status">正在读取校园模型…</div>
+<!-- MODEL -->
+<!-- JS -->
+</body>
+</html>

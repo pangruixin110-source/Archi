@@ -1,0 +1,51 @@
+# Archi
+
+建筑方案、Rhino 构件和图模审查的通用技能集。共 18 个技能，另附 [递归排布核心](architecture-core/README.md)。示例完全虚构，所有尺寸与检查阈值只适用于相应示例或明确选择的算法。
+
+## 使用
+
+将所需的 skills 子目录复制到支持 SKILL.md 的工具中。保留目录结构，按条目说明选择可选脚本。使用 Python 3.12 安装 requirements.txt 中的依赖，执行 python smoke.py。依赖 RhinoCommon 的脚本需要 Rhino 的 Python 3 环境。漫游模板另需 Node.js。
+
+本仓库只提供通用方法。模型、图纸、地理坐标、项目字典、内部连接配置与交付记录由使用者在仓库外管理。
+
+## 建筑方案设计
+
+- [校园场地分析](skills/campus-site-analysis/SKILL.md)　比较校园边界、出入口、运动场与可建面域，识别退界和流线冲突。
+
+- [场地生成](skills/site-generation/SKILL.md)　从边界和地形数据生成米制场地，配准建筑与周围体量。
+
+- [功能与体量](skills/program-to-massing/SKILL.md)　按独立约束字典拆分功能，回溯试排房间，输出 Rhino 体量与面积核对表。
+
+- [方案图册](skills/architecture-layout/SKILL.md)　制作逐层轴网平面、局部对照、功能面积表与场地轴测，核对模型和图面。
+
+## Rhino 建筑构件
+
+- [吊顶](skills/rhino-ceilings/SKILL.md)　按外边界、内洞和方向计算吊顶条带及收边。
+
+- [柱](skills/rhino-columns/SKILL.md)　从柱截面及标高生成直柱或跨层柱，处理局部层高变化。
+
+- [门](skills/rhino-doors/SKILL.md)　从墙洞、门表和开启线生成门框门扇，复核开向及净空。
+
+- [楼板](skills/rhino-floor-slabs/SKILL.md)　生成分区楼板并处理板洞、降板、升板和楼梯连接。
+
+- [梯段栏杆](skills/rhino-stair-railings/SKILL.md)　沿梯段、平台及景观台阶定位扶手、竖杆与转折。
+
+- [楼梯](skills/rhino-stairs/SKILL.md)　按楼层与平台标高构造室内梯、短梯或景观台阶。
+
+- [墙体](skills/rhino-walls/SKILL.md)　从校正后平面区域建立墙实体，分段处理门窗洞口和补墙。
+
+- [窗与洞口](skills/rhino-window-openings/SKILL.md)　按楼面、窗台、窗顶与既有墙体复核窗洞。
+
+## Rhino 建模与图纸审查
+
+- [Rhino 建模总控](skills/rhino-operation/SKILL.md)　协调 Rhino 文档、图层、构件任务和交付检查。
+
+- [平面实体](skills/rhino-planar-solids/SKILL.md)　构建直边带孔平面实体与分段壳体，排查接合和裸边。
+
+- [CAD 联合预处理](skills/rhino-cad-preprocess/SKILL.md)　对齐墙、门、窗区域，保留受保护点并输出逐项改动。
+
+- [CAD 图模审查](skills/rhino-cad-review-beta/SKILL.md)　试验性对照配准后的源图和模型切线，输出缺失与多余线段。
+
+- [宿舍建模](skills/rhino-dormitory-modeling/SKILL.md)　管理标准单元、镜像房间、双面走道、端部例外与架空层。
+
+- [校园漫游](skills/rhino-campus-tour/SKILL.md)　把 Rhino 模型转成支持鸟瞰、揭顶与步行的离线 Three.js 展示。

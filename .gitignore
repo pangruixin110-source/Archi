@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.3dm*
+*.dwg
+*.dxf
+*.bin
+*.pdf
+*.zip
+*.env
+.env.*
+node_modules/
+tour.html
+output/
+.venv/

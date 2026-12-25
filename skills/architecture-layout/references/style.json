@@ -1,0 +1,33 @@
+{
+  "roles": {
+    "paper": "#FFFFFF",
+    "text": "#2B313D",
+    "siteBoundary": "#2B313D",
+    "background": "#E1E3E2",
+    "minorRoad": "#CCCDD1",
+    "vehicleGate": "#A2A9BB",
+    "pedestrianGate": "#8F8E9E",
+    "buildingLimit": "#8F8E9E",
+    "setbackBand": "#A2A9BB",
+    "track": "#A1511E",
+    "affectedArea": "#DBB274",
+    "classroomCandidate": "#DB9331",
+    "candidateHatch": "#BB6E38",
+    "sportsClearance": "#A1511E",
+    "decisionFill": "#CCCDD1",
+    "decisionStroke": "#8F8E9E",
+    "basement": "#A2A9BB",
+    "equipment": "#DBB274",
+    "basementOutline": "#2B313D"
+  },
+  "stroke_pt": {
+    "thin": 0.5,
+    "medium": 1,
+    "heavy": 2
+  },
+  "font": {
+    "family": "Microsoft YaHei",
+    "weight": 400,
+    "syntheticBold": false
+  }
+}

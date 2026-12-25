@@ -1,0 +1,1 @@
+{"colors":{"demo":"65AFA9"},"targets":{"总量":48,"sample":48},"rooms":[{"id":"A","n":"样例甲","c":"demo","source":"synthetic","groups":["sample"],"k":1,"x":0,"y":0,"z":0,"w":6,"d":4,"a":24,"h":3},{"id":"B","n":"样例乙","c":"demo","source":"synthetic","groups":["sample"],"k":1,"x":6,"y":0,"z":0,"w":6,"d":4,"a":24,"h":3}]}
