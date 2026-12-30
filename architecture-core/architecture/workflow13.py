@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import hashlib, json, datetime, re
 import rhino3dm as rh
-import fitz
+import pymupdf as fitz
 from .packing import Room, pack
 
 def digest(path):

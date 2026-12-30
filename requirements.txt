@@ -2,5 +2,5 @@ numpy
 scipy
 rhino3dm==9.2.0
 shapely>=2.1
-PyMuPDF
+PyMuPDF>=1.24.3
 ezdxf>=1.4,<2

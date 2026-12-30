@@ -1,5 +1,9 @@
 # Archi 更新日志
 
+## [2.0.0-beta.15.rc.2](https://github.com/pangruixin110-source/Archi/releases/tag/archi-v2.0.0-beta.15.rc.2) · 预发布
+
+沿用 Beta 15 RC1 的建模规则。图册工作流与 PDF 检查脚本改用 pymupdf 导入，消除旧版 fitz 入口的弃用警告。新增安装包、校验文件和案例入口。
+
 ## 2.0.0-beta.15.rc.1
 
 首层 32 级试验按首层地面零标高交叉核对平台、板底、两侧净高和踏步累计高差。异常或缺失测点拒绝通过。建模规则保持 Beta 15。
