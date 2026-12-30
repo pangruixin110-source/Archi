@@ -80,22 +80,44 @@ def screen(
 def verify_trial(
     rises, probes, *, slab_top, local_thickness, head=2250, reserve=25, edge=100, wall_y
 ):
-    if len(rises) != 32 or any(not isfinite(v) or abs(v - 150) > 0.001 for v in rises):
+    """Check the 32-riser trial in mm, with the first floor at zero."""
+
+    def numeric(values, count):
+        return (
+            isinstance(values, (tuple, list))
+            and len(values) == count
+            and all(type(v) in (float, int) and isfinite(v) for v in values)
+        )
+
+    if not numeric((slab_top, local_thickness, head, reserve, edge, wall_y), 6):
         return False
-    if not probes.get("valid") or not probes.get("solid"):
+    if min(local_thickness, head) <= 0 or min(reserve, edge) < 0:
         return False
-    rows = probes.get("points", [])
-    if len(rows) != 351 or len({tuple(r[:2]) for r in rows}) != 351:
+    if not numeric(rises, 32) or any(abs(v - 150) > 0.001 for v in rises):
         return False
-    if len(probes.get("edge", [])) != 5 or not all(
-        isfinite(y) and wall_y - y >= edge for y in probes["edge"]
+    if abs(sum(rises) - slab_top) > 0.001:
+        return False
+    if (
+        not isinstance(probes, dict)
+        or probes.get("valid") is not True
+        or probes.get("solid") is not True
     ):
         return False
+    rows = probes.get("points")
+    if not isinstance(rows, (tuple, list)) or len(rows) != 351:
+        return False
+    if not all(numeric(r, 7) for r in rows) or len({tuple(r[:2]) for r in rows}) != 351:
+        return False
+    edges = probes.get("edge")
+    if not numeric(edges, 5) or any(wall_y - y < edge for y in edges):
+        return False
+    mid = sum(rises[:16])
     return all(
-        len(r) == 7
-        and all(map(isfinite, r))
-        and min(r[2:4]) >= head + reserve - 0.001
-        and abs(r[5] - 100) < 0.001
-        and abs(slab_top - r[6] - local_thickness) < 0.001
-        for r in rows
+        min(below, above) >= head + reserve - 0.001
+        and abs(top - mid) <= 0.001
+        and abs(plate - 100) <= 0.001
+        and abs(top - plate - below) <= 0.001
+        and abs(soffit - top - above) <= 0.001
+        and abs(slab_top - soffit - local_thickness) <= 0.001
+        for _, _, below, above, top, plate, soffit in rows
     )

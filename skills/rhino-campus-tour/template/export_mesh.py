@@ -179,4 +179,4 @@ class TourExport:
 
 
 if all(k in globals() for k in ("SOURCE", "CONFIG", "OUTPUT")):
-    TourExport(SOURCE, CONFIG).write(OUTPUT)
+    TourExport(globals()["SOURCE"], globals()["CONFIG"]).write(globals()["OUTPUT"])

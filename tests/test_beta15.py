@@ -49,3 +49,25 @@ class Uniform(unittest.TestCase):
         self.assertFalse(verify([150] * 32))
         p["points"].clear()
         self.assertFalse(verify([150] * 32))
+
+    def trial(self, row):
+        points = [[i, 0, 2300, 2275, 2400, 100, 4675] for i in range(351)]
+        points[0] = row
+        return verify_trial(
+            [150] * 32,
+            dict(points=points, valid=True, solid=True, edge=[0] * 5),
+            slab_top=4800,
+            local_thickness=125,
+            wall_y=130,
+        )
+
+    def test_inconsistent_level(self):
+        self.assertFalse(self.trial([0, 0, 2300, 2275, 2450, 100, 4675]))
+
+    def test_overstated_clearance(self):
+        self.assertFalse(self.trial([0, 0, 2301, 2275, 2400, 100, 4675]))
+        self.assertFalse(self.trial([0, 0, 2300, 2300, 2400, 100, 4675]))
+
+    def test_bad_samples(self):
+        for row in (None, [], [0, 0, None, 2275, 2400, 100, 4675]):
+            self.assertFalse(self.trial(row))

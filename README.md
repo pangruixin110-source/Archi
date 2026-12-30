@@ -1,4 +1,4 @@
-# Archi · Rhino 2.0.0 Beta 15
+# Archi · Rhino 2.0.0 Beta 15 RC1
 
 [Beta 15 全梯等高筛查](BETA15.md)
 
