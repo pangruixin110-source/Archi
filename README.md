@@ -1,4 +1,6 @@
-# Archi · Rhino 2.0.0 Beta 11
+# Archi · Rhino 2.0.0 Beta 12
+
+[Beta 12 梯间组合搜索](BETA12.md)
 
 [Beta 11 通行与专项复核](BETA11.md)
 
