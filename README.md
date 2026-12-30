@@ -1,4 +1,6 @@
-# Archi · Rhino 2.0.0 Beta 8
+# Archi · Rhino 2.0.0 Beta 9
+
+[Beta 9 公差与专项验证](BETA9.md)
 
 [Beta 8 通行与节点联动](BETA8.md)
 
