@@ -27,3 +27,21 @@ python -m archi_core.example demo-v1
 ## 接口边界
 
 见 archi_core/example.py 和 tests/test_objects.py。墙体支持局部直墙矩形洞，Door 表示洞而非门扇。Stair 仅含直跑实心台阶，Railing 输出单侧控制线。Ceiling 输出条带计划。DormUnit 处理镜像和平移。原生曲梯、门扇、扶手实体和特殊节点仍按专项技能处理。没有原生环境时不得标记为实机通过。
+
+## 2.0.0 Beta 2 · 历史模型局部更新
+
+- 离线 ModelBuilder.read(path) 在检测到非挤出对象时返回 MixedModel。按 by_id[str(guid)] 访问原始对象，document 保有图层与图块定义。历史文件建议显式用 mode="mixed"，尤其是全挤出但重名、匿名、斜向或非折线轮廓的文件。mode="prisms" 强制执行旧版严格检查。ModelChecker.compare 只接受 Prism 字典。
+- 新文件用 ModelBuilder(namespace="项目唯一编号").write(parts, path)。同一命名空间与完整构件键派生同一 UUIDv5。变换项目时更换命名空间。切分拓扑变化时须先复核键映射。旧模型更新不可重新派发 ID。
+- 在 Rhino Python 3 中使用下列接口。传入独立目标路径和明确的 GUID 字符串白名单。edit 只收到目标几何与属性副本，原文件不覆盖。禁止直接编辑共享图块定义。由调用方验证几何语义、闭合、净空、单位和关联数据。
+
+```python
+from archi_core.patch3dm import patch
+
+def edit(work):
+    geometry, attributes = work[target_guid]
+    work[target_guid] = (replacement, attributes)
+
+result = patch(source, destination, [target_guid], edit)
+```
+
+只支持毫米、同类型同图层的一对一替换，输出 Rhino 8 格式。临时文件回读后比对全部对象 ID、几何 CRC、部分属性、图层路径和图块成员关系。目标目录需支持硬链接。文件内表顺序、扩展插件数据和所有材质细节不在保真承诺内。发生校验错误时不发布目标。不要在不可信的回调中执行外部代码。

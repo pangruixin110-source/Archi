@@ -1,6 +1,7 @@
 """3DM adapter for planar prisms. Re-read the saved file before acceptance."""
 
 from pathlib import Path
+from uuid import UUID, uuid5
 
 import rhino3dm as r
 from shapely.geometry import Polygon
@@ -9,7 +10,22 @@ from shapely.geometry.polygon import orient
 from .model import Prism, require
 
 
+class MixedModel:
+    """Keep the owning File3dm alive. Never flatten blocks or guess Prism shapes."""
+
+    def __init__(self, doc):
+        self.document = doc
+        self.by_id = {}
+        for obj in doc.Objects:
+            key = str(obj.Attributes.ObjectId)
+            require(key not in self.by_id and UUID(key).int, "invalid object ID")
+            self.by_id[key] = obj
+
+
 class ModelBuilder:
+    def __init__(self, namespace="default"):
+        self.namespace = uuid5(UUID("37b5c8f3-ccf2-40f4-84b1-26f835fbef3a"), namespace)
+
     @staticmethod
     def extrude(part):
         p = orient(part.footprint, 1)
@@ -44,9 +60,10 @@ class ModelBuilder:
             expected[p.key] = p
             attr = r.ObjectAttributes()
             attr.Name = p.key
+            attr.ObjectId = uuid5(self.namespace, p.key)
             doc.Objects.AddExtrusion(self.extrude(p), attr)
         require(expected and doc.Write(str(path), 8), "empty or write failed")
-        actual = self.read(path)
+        actual = self.read(path, mode="prisms")
         require(actual.keys() == expected.keys(), "key mismatch")
         for key, p in expected.items():
             q = actual[key]
@@ -59,11 +76,16 @@ class ModelBuilder:
         return actual
 
     @staticmethod
-    def read(path):
+    def read(path, mode="auto"):
         doc = r.File3dm.Read(str(path))
         require(
             doc and doc.Settings.ModelUnitSystem == r.UnitSystem.Millimeters, "units"
         )
+        require(mode in ("auto", "mixed", "prisms"), "invalid mode")
+        if mode == "mixed" or (mode == "auto" and any(
+            not isinstance(o.Geometry, r.Extrusion) for o in doc.Objects
+        )):
+            return MixedModel(doc)
         parts = {}
         for obj in doc.Objects:
             g = obj.Geometry

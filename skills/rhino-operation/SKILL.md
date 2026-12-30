@@ -7,6 +7,8 @@ description: 协调 Rhino 文档、图层、构件任务和交付检查。
 
 ## OOP 工作流 2.0 试行
 
+Beta 2 更新历史模型先读 WORKFLOW.md 的历史模型局部更新章节。用 mixed 模式盘点，再用 patch 按原 GUID 白名单更新副本。新建项目固定命名空间，禁止用全量重建代替旧文件局部更新。
+
 用 Project → Building → Group 收集各层带唯一键的构件。先做 inventory()，按影响范围生成新文件，再用 ModelChecker.compare 检查增删和差量。旧版模型与本轮输出分开。
 
 联用时保留仓库根目录的 archi_core 和 skills，先读根目录 WORKFLOW.md。单独安装时沿用下方流程，缺少接口时标待核。
