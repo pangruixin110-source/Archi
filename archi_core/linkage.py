@@ -129,6 +129,8 @@ def compile_graph(records, stacks, target, upper, delta, bindings):
         graph.add(uid,mode,*anchors,*b.get('depends',[]))
         if mode=='shift':
             scale,offset=1.,shifts[base]
+        elif mode=='span' and 'anchor_shifts' in b:
+            scale,offset=affine(*b['anchors'],*(delta*r for r in b['anchor_shifts']))
         elif mode in ('span','part'):
             lo,hi=b['anchors']
             scale,offset=affine(lo,hi,shifts[base],delta)

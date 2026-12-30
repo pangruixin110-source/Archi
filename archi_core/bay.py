@@ -24,13 +24,13 @@ def compare(height,length,width,flight=1240,pad=1240,space=120,going=260):
         best.setdefault(str(len(row['counts']))+'-'+row['mode'],row)
     return sorted(best.values(),key=lambda x:x['score'])
 
-def check(counts,rise,goings,widths,platform,turn=True,people=None,rate=None):
+def check(counts,rise,goings,widths,platform,turn=True,people=None,rate=None,*,inset=50):
     if not counts or len(counts)!=len(goings) or len(counts)!=len(widths):raise ValueError('missing run')
     if not all(isfinite(x) and x>0 for x in [rise,platform,*widths,*goings]):raise ValueError('invalid stair')
-    clear=min(widths)-100
+    clear=min(widths)-2*inset
     return dict(steps=all(3<=x<=18 for x in counts) and rise<=150 and min(goings)>=260-1e-6,
                 rail_axis_width=clear,baseline_width=clear>=1100,
-                landing=platform>=max(1200,max(widths)-100 if turn else 0)-.01,
+                landing=platform>=max(1200,max(widths)-2*inset if turn else 0)-.01,
                 capacity=None if people is None or rate is None else clear>=people*rate,
                 fire_separation=None,travel_distance=None)
 

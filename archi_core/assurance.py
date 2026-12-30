@@ -1,15 +1,15 @@
 """Independent gates for coordination, route continuity and linear beam response."""
 import math
 
-def search(west,east,overhead,route,margin,clearance,inset=40,half_profile=40):
+def search(west,east,overhead,route,margin,clearance,inset=40,half_profile=40,*,widths=range(1200,1361,10),separation=60):
     """Discrete two-run seat search. Preserve flight separation and approach overlap."""
     if not west<overhead<east or min(margin,clearance)<=0:raise ValueError('geometry')
     options=[]
-    for width in range(1200,1361,10):
+    for width in widths:
         free=width-2*(inset+half_profile)
         if free<clearance:continue
         for x in range(math.ceil(overhead+margin+width/2),math.floor(east-margin-width/2)+1):
-            for y in range(math.ceil(west+margin+width/2),math.floor(x-width-60)+1,5):
+            for y in range(math.ceil(west+margin+width/2),math.floor(x-width-max(separation,margin))+1,5):
                 gaps=[x-width/2-overhead,east-x-width/2,y-west-width/2,x-y-width]
                 if abs(x-route)+clearance/2>width/2-margin:continue
                 options.append(dict(upper=x,lower=y,width=width,clear=free,gaps=gaps,
