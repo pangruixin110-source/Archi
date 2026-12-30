@@ -1,4 +1,6 @@
-# Archi · Rhino 2.0.0 Beta 10
+# Archi · Rhino 2.0.0 Beta 11
+
+[Beta 11 通行与专项复核](BETA11.md)
 
 [Beta 10 构件与依赖图](BETA10.md)
 
