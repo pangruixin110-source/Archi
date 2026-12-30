@@ -1,6 +1,6 @@
 """Check PDF vectors; role-dependent fills and arrow targets require source review."""
 import sys
-import fitz
+import pymupdf as fitz
 import json
 from pathlib import Path
 t=json.loads((Path(__file__).resolve().parents[1]/'references/style.json').read_text())

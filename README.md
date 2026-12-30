@@ -1,5 +1,18 @@
 # Archi
 
+> **最新测试版 · Rhino 2.0.0 Beta 15 RC2**
+> [下载安装包](https://github.com/pangruixin110-source/Archi/releases/download/archi-v2.0.0-beta.15.rc.2/Archi-Rhino-2.0.0-beta.15.rc.2.zip) · [安装与校验](https://github.com/pangruixin110-source/Archi/releases/tag/archi-v2.0.0-beta.15.rc.2) · [更新日志](https://github.com/pangruixin110-source/Archi/blob/archi-v2.0.0-beta.15.rc.2/CHANGELOG.md)
+>
+> 包含 18 个技能，覆盖建筑方案、Rhino 构件建模和图模复核。请下载上方 ZIP，完整解压后进入 Archi 目录。使用共享对象库时请保留根目录和技能之间的相对路径。
+
+### 从 CAD 到 Rhino 的建模案例
+
+[![小学建筑模型轴测图，包含教学楼、运动场和宿舍](https://raw.githubusercontent.com/pangruixin110-source/Rhino-Skills/main/tour/campus.jpg)](https://github.com/pangruixin110-source/Rhino-Skills)
+
+[查看图纸、模型与建模过程](https://github.com/pangruixin110-source/Rhino-Skills) · [下载离线漫游](https://raw.githubusercontent.com/pangruixin110-source/Rhino-Skills/main/tour/campus.html)
+
+该案例展示既有项目的建模过程。RC2 已做离线测试，尚未在 Rhino 8 桌面端重建该项目。
+
 建筑方案、Rhino 构件和图模审查的通用技能集。共 18 个技能，另附 [递归排布核心](architecture-core/README.md)。示例完全虚构，所有尺寸与检查阈值只适用于相应示例或明确选择的算法。
 
 ## 使用
