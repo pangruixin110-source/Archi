@@ -5,6 +5,12 @@ description: 按楼面、窗台、窗顶与既有墙体复核窗洞。
 
 # 窗与洞口
 
+## OOP 工作流 2.0 试行
+
+Window.limits 按楼面取绝对标高，NativeBuilder.window 只平移一次。固定尺寸或保留现状可用 WindowRule.calculate。先检查宿主墙范围，再检查窗与相邻门的交叠。
+
+联用时保留仓库根目录的 archi_core 和 skills，先读根目录 WORKFLOW.md。单独安装时沿用下方流程，缺少接口时标待核。
+
 ## 输入与范围
 
 区分随层高变化、定窗高与原样保留三种规则，核实块镜像和真实洞深。

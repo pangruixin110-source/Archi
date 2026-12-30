@@ -5,6 +5,12 @@ description: 对齐墙、门、窗区域，保留受保护点并输出逐项改�
 
 # CAD 联合预处理
 
+## OOP 工作流 2.0 试行
+
+CADReader 读取已转换的 LibreDWG Web JSON。登记单位、图框、块路径与保护点。遇不支持的变换停止该项。preprocess 只在阈值明确时使用，保存原轮廓与调整记录。
+
+联用时保留仓库根目录的 archi_core 和 skills，先读根目录 WORKFLOW.md。单独安装时沿用下方流程，缺少接口时标待核。
+
 ## 输入与范围
 
 将输入配准为毫米制的 wall、window、door 多边形，保留原图。圆弧另存解析曲线，并保护采样节点。

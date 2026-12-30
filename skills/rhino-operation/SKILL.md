@@ -5,6 +5,12 @@ description: 协调 Rhino 文档、图层、构件任务和交付检查。
 
 # Rhino 建模总控
 
+## OOP 工作流 2.0 试行
+
+用 Project → Building → Group 收集各层带唯一键的构件。先做 inventory()，按影响范围生成新文件，再用 ModelChecker.compare 检查增删和差量。旧版模型与本轮输出分开。
+
+联用时保留仓库根目录的 archi_core 和 skills，先读根目录 WORKFLOW.md。单独安装时沿用下方流程，缺少接口时标待核。
+
 ## 输入与范围
 
 确认目标文档、单位、公差、版本和授权修改范围。保存只读基线，记录可见性、锁定层、视图及已有定义。

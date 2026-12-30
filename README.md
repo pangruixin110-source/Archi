@@ -4,6 +4,8 @@
 
 ## 使用
 
+[Rhino 对象建模流程 2.0 试行](WORKFLOW.md) 覆盖 14 个建模与审查技能。保留整库后可运行 `python -m archi_core.example demo-v1`。
+
 将所需的 skills 子目录复制到支持 SKILL.md 的工具中。保留目录结构，按条目说明选择可选脚本。使用 Python 3.12 安装 requirements.txt 中的依赖，执行 python smoke.py。依赖 RhinoCommon 的脚本需要 Rhino 的 Python 3 环境。漫游模板另需 Node.js。
 
 > **CAD 建模建议**　使用 CAD 图纸建模前，建议将楼板轮廓线、墙体、门、窗、疏散楼梯、景观台阶、运动场地等分别放在命名清晰的图层中，宿舍标准层等重复单元可单独编组，方便批量建模和后续修改。

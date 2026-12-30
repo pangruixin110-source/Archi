@@ -5,6 +5,12 @@ description: 把 Rhino 模型转成支持鸟瞰、揭顶与步行的离线 Three
 
 # 校园漫游
 
+## OOP 工作流 2.0 试行
+
+在 Rhino 环境调用模板 TourExport(source, config).write(output)。参数、缓存按导出任务隔离。输出使用新路径，检查丢失构件和镜像法向。
+
+联用时保留仓库根目录的 archi_core 和 skills，先读根目录 WORKFLOW.md。单独安装时沿用下方流程，缺少接口时标待核。
+
 ## 输入与范围
 
 在本地副本中仅保留获准展示的几何，检查块内隐藏对象。用毫米制源模型，准备教学区、步行面、墙和可揭顶图层。
