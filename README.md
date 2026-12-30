@@ -1,4 +1,6 @@
-# Archi · Rhino 2.0.0 Beta 6
+# Archi · Rhino 2.0.0 Beta 7
+
+[Beta 7 梯间重构与结构接口](BETA7.md)
 
 [Beta 6 空间求解与回读](BETA6.md)
 
