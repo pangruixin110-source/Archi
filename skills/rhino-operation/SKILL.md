@@ -32,3 +32,7 @@ Beta 2 更新历史模型先读 WORKFLOW.md 的历史模型局部更新章节。
 - [ceiling_plan.py](scripts/ceiling_plan.py)
 - [rhino_geometry.py](scripts/rhino_geometry.py)
 - [wall_shells.py](scripts/wall_shells.py)
+
+## 2.0 Beta 3
+
+整库使用时先读根目录 BETA3.md。层高变更按连续标高栈传播，隔离不同建筑；图纸变更按同图框、同构件角色编译。未绑定的复杂楼梯及缺失图框列入复核。应用前锁定修改范围，按增删记录与保留对象签名回读验收。

@@ -1,0 +1,7 @@
+{
+ "cad":{"old":{"file":"../data/old.dxf","frames":"src/old/frames.json"},"new":{"file":"../data/new.dxf","frames":"src/new/frames.json"}},
+ "layers":["建-墙-砖","建-门","建-窗"],"chord_mm":0.1,"grid_mm":0.01,
+ "plans":{"old":"src/old/solid-plan.json","new":"src/new/solid-plan.json"},
+ "tolerances":{"area_mm2":0.25,"anchor_mm":0.002,"axis_grid_mm":0.01},
+ "stress":{"target":"L2","height":4000,"door_height":2200}
+}

@@ -1,5 +1,7 @@
-# Archi · Rhino 2.0.0 Beta 2
+# Archi · Rhino 2.0.0 Beta 3
 
+
+[Beta 3 使用说明](BETA3.md) · [批处理清单](manifest.example.json)
 建筑方案、Rhino 构件和图模审查的通用技能集。共 18 个技能，另附 [递归排布核心](architecture-core/README.md)。示例完全虚构，所有尺寸与检查阈值只适用于相应示例或明确选择的算法。
 
 ## 使用

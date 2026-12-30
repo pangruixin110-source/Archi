@@ -28,3 +28,7 @@ Window.limits 按楼面取绝对标高，NativeBuilder.window 只平移一次。
 ## 配套脚本
 
 - [window_levels.py](scripts/window_levels.py)
+
+## 2.0 Beta 3
+
+整库使用时先读根目录 BETA3.md。层高变更按连续标高栈传播，隔离不同建筑；图纸变更按同图框、同构件角色编译。未绑定的复杂楼梯及缺失图框列入复核。应用前锁定修改范围，按增删记录与保留对象签名回读验收。
