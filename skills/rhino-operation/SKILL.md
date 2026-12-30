@@ -33,8 +33,8 @@ Beta 2 更新历史模型先读 WORKFLOW.md 的历史模型局部更新章节。
 - [rhino_geometry.py](scripts/rhino_geometry.py)
 - [wall_shells.py](scripts/wall_shells.py)
 
-## Beta 13 层高联动
+## Beta 14 层高联动
 
 仅首层双跑尝试三跑或四跑，其余楼层保持原梯型。扩洞先检查上层保护区。
 
-按 [统一流程](../../BETA13.md) 冻结梯跑和平台，在编译前声明全部变更。用原件副本回读，分别报告局部结果、整体结果与缺测。
+按 [统一流程](../../BETA14.md) 冻结梯跑和平台，在编译前声明全部变更。用原件副本回读，分别报告局部结果、整体结果与缺测。

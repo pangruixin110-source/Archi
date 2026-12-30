@@ -91,8 +91,8 @@ def search(
     return dict(rejected=failed, feasible=rows, total=sum(failed.values()) + len(rows))
 
 
-def folded(n, going, rise, plate, lip, first=False):
-    if n < 3 or lip < 20 or not 0 < plate <= rise:
+def folded(n, going, rise, plate, lip, first=False, *, web=20):
+    if n < 3 or not 0 < web <= lip or not 0 < plate <= rise:
         raise ValueError("fold")
     end = (n - 1) * going + lip
     top = []
@@ -100,14 +100,16 @@ def folded(n, going, rise, plate, lip, first=False):
     for i in range(n):
         h = (i + 1) * rise
         top.extend([(i * going, h), ((i + 1) * going if i < n - 1 else end, h)])
-        bottom.extend([(i * going + 20, bottom[-1][1]), (i * going + 20, h - plate)])
+        bottom.extend([(i * going + web, bottom[-1][1]), (i * going + web, h - plate)])
     bottom.append((end, n * rise - plate))
     return top + list(reversed(bottom)) + [top[0]]
 
 
-def verify(rows, widths, *, head=2250, clear=1100, min_going=260):
+def verify(rows, widths, *, head=2250, clear=1100, min_going=260, counts=(8, 8, 8, 8)):
     """Independent four-flight readback. Require four width series and seven component records."""
-    if len(rows) != 7 or sorted(map(len, rows.values())) != [1, 1, 1, 7, 7, 7, 7]:
+    if len(rows) != 7 or sorted(map(len, rows.values())) != sorted(
+        [1, 1, 1] + [n - 1 for n in counts]
+    ):
         raise ValueError("missing tread or landing")
     if len(widths) != 4 or any(
         len(s) != 39 or any(v is None or not isfinite(v) for v in s) for s in widths
