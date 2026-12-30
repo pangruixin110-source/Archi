@@ -1,4 +1,6 @@
-# Archi · Rhino 2.0.0 Beta 7
+# Archi · Rhino 2.0.0 Beta 8
+
+[Beta 8 通行与节点联动](BETA8.md)
 
 [Beta 7 梯间重构与结构接口](BETA7.md)
 
